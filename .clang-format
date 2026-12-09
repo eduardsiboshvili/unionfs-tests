@@ -1,0 +1,39 @@
+BasedOnStyle: WebKit
+UseTab: Always
+IndentWidth: 8
+TabWidth: 8
+ContinuationIndentWidth: 4
+ColumnLimit: 80
+BreakBeforeBraces: WebKit
+AlwaysBreakAfterReturnType: TopLevelDefinitions
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: false
+AlignAfterOpenBracket: DontAlign
+AlignOperands: false
+BreakBeforeBinaryOperators: None
+BreakBeforeTernaryOperators: false
+PointerAlignment: Right
+DerivePointerAlignment: false
+SpaceBeforeParens: ControlStatementsExceptForEachMacros
+SpaceAfterCStyleCast: false
+SortIncludes: false
+IncludeBlocks: Preserve
+BreakStringLiterals: false
+IndentCaseLabels: false
+IndentPPDirectives: None
+KeepEmptyLinesAtTheStartOfBlocks: false
+MaxEmptyLinesToKeep: 1
+ForEachMacros:
+  - LIST_FOREACH
+  - STAILQ_FOREACH
+  - TAILQ_FOREACH
+AlignEscapedNewlines: Left
+AllowAllArgumentsOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: false
+BinPackArguments: true
+BinPackParameters: true
+PenaltyBreakAssignment: 100
+PenaltyBreakBeforeFirstCallParameter: 100

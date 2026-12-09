@@ -1,0 +1,28 @@
+# name	script	invocation	arguments	description
+smoke	regression/smoke.sh	run	[parent]	Basic native/tmpfs copy-up and namespace checks
+stress	regression/stress.sh	run	[--force-unmount] [rounds=20] [parent]	Concurrent workloads and optional forced unmount
+repro-append	regression/repro-append.sh	run	[parent]	Deferred copy-up through a stock nullfs file mount
+aliases	aliases/run.sh	run	[parent]	File aliases, cache/nocache, writers, held FD and mmap
+writecount	writecount/writecount.sh	run	[native|tmpfs] [parent]	Writecount propagation, executable exclusion and mmap baseline
+inherited	inherited/run.sh	run	[native|tmpfs]	Inherited descriptors across copy-up
+stacked	stacked/stacked-unionfs.sh	run	[depth=3] [lower|upper|mixed] [operation=direct] [parent]	Consecutive unionfs layers; operation choices in README
+interleaved	interleaved/interleaved.sh	run	[depth=3] [lower|upper|mixed] [operation=direct] [cache|nocache|mixed] [parent]	Alternating unionfs/nullfs layers
+overlap	overlap/overlap.sh	run	[layers=3] [rounds] [cache|nocache] [parent]	Overlapping lower trees and hardlinks
+cut	cut/cut.sh	run	[depth=3] [uN|nN|a|b|c] [normal|force|cascade] [idle|held|race|mmap|race-map] [lower|upper|mixed] [cache|nocache|mixed] [parent]	Cut a mount stack with live resources
+cut-matrix	cut/matrix.sh	run	[depth=3] [rounds=1] [parent]	Full mount-cut matrix
+alias-lifecycle	alias-lifecycle/stress.sh	run	[rounds=20] [parent]	Concurrent alias lifecycle stress
+basic-usage	basic-usage/basic-usage.sh	run	[native|tmpfs] [parent]	Ordinary filesystem usage, remount and read-only
+readonly	basic-usage/readonly-only.sh	run	[native|tmpfs] [parent]	Exact read-only mutation denials
+jail-usage	basic-usage/jail-usage.sh	run	native|tmpfs JAIL_NAME JAIL_ROOT	Root workload in an existing jail
+jail-user	jail-user/jail-user.sh	run	JAIL_NAME JAIL_ROOT [user=nobody]	Non-root jail permissions, aliases, FD and mmap
+jail-lifecycle	jail-lifecycle/jail-lifecycle.sh	run	JAIL_ROOT [user=nobody]	Dedicated-jail lifecycle matrix
+ipc	ipc/run.sh	run	native|tmpfs [all|fifo|stream|dgram|rebind|lower-rebind|CASE] [parent]	FIFO and UNIX socket host/rebind coverage
+jail-file	ipc/jail-file.sh	run	native|tmpfs JAIL_NAME JAIL_ROOT [user=nobody]	Host server and jailed client through a socket file mount
+jail-peer	ipc/jail-peer.sh	run	native|tmpfs SERVER_JAIL SERVER_ROOT CLIENT_JAIL CLIENT_ROOT [user=nobody]	Jail-to-jail socket file mounts, restart and reconnect
+prepare-peer	ipc/prepare-peer.sh	plain	SOURCE_JAIL_ROOT [peer-name=unionfs-peer] [parent]	SETUP: copy a base and start a new persistent peer jail
+security	security/run.sh	run	[tmpfs|native] [parent]	DAC, sticky permissions, Capsicum and read-only
+boundaries	security/boundaries.sh	run	[tmpfs|native] [parent]	Backing-root guards in a dedicated minimal jail and chroot
+mac	security/mac.sh	run	[tmpfs|native] [module.ko]	Targeted MAC hook-denial matrix; build mac-policy first
+legacy-aliases	legacy/aliases-original/run.sh	run	[parent]	Additional file-alias regression cases
+zfs-clone	extras/zfs-clone/zfs-clone.sh	run	EXISTING_PARENT_DATASET [temporary-directory]	Supplementary ZFS snapshot/clone control, without unionfs
+full	full.sh	run	SERVER_JAIL SERVER_ROOT CLIENT_JAIL CLIENT_ROOT [--plan] [options...]	Full regression plan, explicit test-jail restarts, matrices and per-step logs

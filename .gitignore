@@ -1,0 +1,10 @@
+# MAC policy build products
+security/mac_policy/*.o
+security/mac_policy/*.ko
+security/mac_policy/*.kld
+security/mac_policy/*.debug
+security/mac_policy/.depend*
+security/mac_policy/export_syms
+security/mac_policy/vnode_if*.h
+security/mac_policy/machine
+security/mac_policy/x86
