@@ -221,8 +221,16 @@ configuration and the detailed coverage matrix.
 
 ```sh
 sh test.sh run full \
-    unionfs-test /jails/unionfs-test \
-    unionfs-peer /jails/unionfs-peer
+    jail-server /jails/jail-server \
+    jail-client /jails/jail-client
+```
+
+Or run the same suite directly from the test directory:
+
+```sh
+sh full.sh --run \
+    jail-server /jails/jail-server \
+    jail-client /jails/jail-client
 ```
 
 Both named jails are restarted at the start and immediately before jail
@@ -235,8 +243,8 @@ Inspect the command plan without running it:
 
 ```sh
 sh test.sh run full \
-    unionfs-test /jails/unionfs-test \
-    unionfs-peer /jails/unionfs-peer --plan
+    jail-server /jails/jail-server \
+    jail-client /jails/jail-client --plan
 ```
 
 | Option | Default |
